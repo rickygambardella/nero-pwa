@@ -14,8 +14,8 @@
       <div id="routineListPane">
         <div class="daily-outfit" id="dailyOutfit"></div>
         <div class="today-summary"><span class="muted">COMPLETATE OGGI</span><strong id="habitProgress">0 / 0</strong><div class="progress-track"><div id="progressBar"></div></div></div>
-        <form id="habitForm" class="inline-form hidden"><input id="habitName" placeholder="Nome abitudine" maxlength="60" required><input id="habitTag" placeholder="Tag (es. studio)" maxlength="24"><button class="blue-button" type="submit">Salva</button></form>
-        <div id="habitList" class="habit-list"></div>
+        <form id="habitForm" class="inline-form hidden"><input id="habitName" placeholder="Nome abitudine" maxlength="60" required><input id="habitTag" list="tagSuggestions" placeholder="Tag (es. studio)" maxlength="24"><button class="blue-button" type="submit">Salva</button></form>
+        <div class="filter-row"><span class="eyebrow">FILTRI · TAG</span><select id="habitTagFilter" multiple aria-label="Filtra abitudini per tag"></select></div><div id="habitList" class="habit-list"></div>
       </div>
       <div id="routineStatsPane" class="hidden">
         <div class="segmented" id="statsRange"><button class="selected" data-range="week">7 GIORNI</button><button data-range="month">30 GIORNI</button><button data-range="year">12 MESI</button></div>
@@ -32,22 +32,22 @@
         <div class="editor-title"><h3 id="eventFormTitle">Nuovo impegno</h3><button type="button" class="text-action" id="closeEventForm">Chiudi</button></div>
         <input id="eventTitle" placeholder="Titolo dell'impegno" maxlength="70" required>
         <div class="form-row"><label>Data<input id="eventDate" type="date" required></label><label>Ora<input id="eventTime" type="time"></label></div>
-        <label>Luogo / nota<input id="eventNote" placeholder="Dettagli facoltativi" maxlength="140"></label>
+        <label>Luogo / nota<input id="eventNote" placeholder="Dettagli facoltativi" maxlength="140"><label>Tag<input id="eventTag" list="tagSuggestions" placeholder="Es. scuola, sport" maxlength="24"></label></label>
         <button class="blue-button" type="submit">Salva impegno</button>
       </form>
       <div class="day-heading"><div><div class="eyebrow">GIORNO SELEZIONATO</div><h2 id="selectedDayTitle">Oggi</h2></div><span id="selectedEventCount" class="muted"></span></div>
-      <div id="eventList" class="event-list"></div>
+      <div id="eventList" class="event-list"></div><div class="section-divider"></div><div class="day-heading"><div><div class="eyebrow">PANORAMICA COMPLETA</div><h2>Tutti gli impegni della settimana</h2></div></div><div id="weekEvents" class="event-list"></div>
     </section>
 
     <section class="view" id="outfits">
       <div class="page-head"><div><div class="eyebrow">ARMADIO DIGITALE</div><h1>Outfit</h1></div><button class="icon-action" id="addClothesToggle" aria-label="Aggiungi capo">+</button></div>
       <form id="clothesForm" class="editor hidden">
         <div class="editor-title"><h3>Nuovo capo</h3><button type="button" class="text-action" id="closeClothesForm">Chiudi</button></div>
-        <input id="clothesName" placeholder="Es. felpa blu" maxlength="60" required>
-        <div class="form-row"><label>Categoria<input id="clothesTag" placeholder="Maglia, scarpe…" maxlength="24" required></label><label>Stagione<select id="clothesSeason"><option value="Tutte">Tutte</option><option>Primavera</option><option>Estate</option><option>Autunno</option><option>Inverno</option></select></label></div>
+        <input id="clothesName" placeholder="Es. felpa" maxlength="60" required>
+        <div class="form-row"><label>Categoria<input id="clothesTag" list="tagSuggestions" placeholder="Maglia, scarpe…" maxlength="24" required></label><label>Stagione<select id="clothesSeason"><option value="Tutte">Tutte</option><option>Primavera</option><option>Estate</option><option>Autunno</option><option>Inverno</option></select></label></div><div class="form-row"><label>Colore<input id="clothesColor" list="colorSuggestions" placeholder="Es. nero, beige" maxlength="30"></label><label>Stile<input id="clothesStyle" list="styleSuggestions" placeholder="Es. casual, sportivo" maxlength="30"></label></div>
         <button class="blue-button" type="submit">Aggiungi al guardaroba</button>
       </form>
-      <div class="filter-row"><span class="eyebrow">I TUOI CAPI</span><select id="seasonFilter" aria-label="Filtra per stagione"><option value="Tutte">Tutte le stagioni</option><option>Primavera</option><option>Estate</option><option>Autunno</option><option>Inverno</option></select></div>
+      <div class="filter-row"><span class="eyebrow">I TUOI CAPI</span><select id="clothesTagFilter" multiple aria-label="Filtra capi per tag"></select><select id="seasonFilter" aria-label="Filtra per stagione"><option value="Tutte">Tutte le stagioni</option><option>Primavera</option><option>Estate</option><option>Autunno</option><option>Inverno</option></select></div>
       <div id="clothesList" class="clothes-list"></div>
       <div class="generator-section"><div class="eyebrow">COMBINAZIONE CASUALE</div><div class="generator-actions"><h2>Genera outfit</h2><button class="blue-button" id="generateOutfit" type="button">Randomizza ↻</button></div><div id="outfitResult" class="outfit-result">Aggiungi capi di almeno due categorie.</div><button class="text-action" id="saveOutfit" type="button" disabled>＋ Salva combinazione</button></div>
       <div class="section-divider"></div><h3 class="pixel-heading small-heading">Outfit salvati</h3><div id="savedOutfits" class="saved-outfits"></div>
@@ -55,18 +55,18 @@
 
     <section class="view" id="wishlist">
       <div class="page-head"><div><div class="eyebrow">DA TENERE D'OCCHIO</div><h1>Wishlist</h1></div><button class="icon-action" id="addWishToggle" aria-label="Aggiungi prodotto">+</button></div>
-      <form id="wishForm" class="editor hidden"><div class="editor-title"><h3>Nuovo desiderio</h3><button type="button" class="text-action" id="closeWishForm">Chiudi</button></div><input id="wishName" placeholder="Nome prodotto" maxlength="80" required><input id="wishUrl" type="url" placeholder="https://link-del-prodotto…" required><input id="wishNote" placeholder="Nota / prezzo indicativo" maxlength="100"><button class="blue-button" type="submit">Aggiungi alla wishlist</button></form>
-      <div id="wishList" class="wish-list"></div>
-      <div class="section-divider"></div><h3 class="pixel-heading small-heading">Backup e dati</h3><p class="muted help-copy">Esporta una copia dei tuoi dati oppure importa un backup precedente. Il salvataggio automatico locale resta attivo.</p>
-      <div class="backup-actions"><button class="outline-button" id="exportData">Esporta backup</button><button class="outline-button" id="importData">Importa backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p id="backupStatus" class="muted" aria-live="polite"></p>
+      <form id="wishForm" class="editor hidden"><div class="editor-title"><h3>Nuovo desiderio</h3><button type="button" class="text-action" id="closeWishForm">Chiudi</button></div><input id="wishName" placeholder="Nome prodotto" maxlength="80" required><input id="wishUrl" type="url" placeholder="https://link-del-prodotto…" required><input id="wishNote" placeholder="Nota / prezzo indicativo" maxlength="100"><input id="wishTag" list="tagSuggestions" placeholder="Tag (facoltativo)" maxlength="24"><button class="blue-button" type="submit">Aggiungi alla wishlist</button></form>
+      <div class="filter-row"><span class="eyebrow">FILTRI · TAG</span><select id="wishTagFilter" multiple aria-label="Filtra wishlist per tag"></select></div><div id="wishList" class="wish-list"></div>
     </section>
+  <section class="view" id="settings"><div class="page-head"><div><div class="eyebrow">PERSONALIZZA RICKYONE</div><h1>Impostazioni</h1></div></div><div class="settings-group"><h2>Aspetto</h2><label class="setting-row"><span>Modalità chiara</span><input id="lightModeToggle" type="checkbox"></label></div><div class="settings-group"><h2>Backup e dati</h2><p class="muted help-copy">Esporta una copia dei tuoi dati oppure importa un backup precedente. Il salvataggio automatico locale resta attivo.</p><div class="backup-actions"><button class="outline-button" id="exportData">Esporta backup</button><button class="outline-button" id="importData">Importa backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p id="backupStatus" class="muted" aria-live="polite"></p></div><div class="settings-group"><h2>Gestione dati</h2><p class="muted help-copy">Le cancellazioni sono definitive su questo dispositivo. Ti verrà chiesta conferma prima di procedere.</p><div class="danger-actions"><button class="danger-button" data-clear="habits">Elimina tutte le routine</button><button class="danger-button" data-clear="events">Elimina tutti gli eventi</button><button class="danger-button" data-clear="outfits">Elimina tutti gli outfit</button><button class="danger-button" data-clear="wishes">Elimina tutta la wishlist</button></div></div></section>
   </main>
+  <datalist id="tagSuggestions"></datalist><datalist id="colorSuggestions"><option>nero</option><option>bianco</option><option>blu</option><option>grigio</option><option>beige</option><option>marrone</option><option>verde</option><option>rosso</option></datalist><datalist id="styleSuggestions"><option>casual</option><option>elegante</option><option>sportivo</option><option>streetwear</option><option>formale</option><option>minimal</option></datalist><div id="modalLayer" class="modal-layer hidden" role="presentation"></div>
 
   <nav class="bottom-nav" aria-label="Navigazione principale">
     <button class="nav-item active" data-view="habits"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>Routine</span></button>
     <button class="nav-item" data-view="agenda"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Agenda</span></button>
     <button class="nav-item" data-view="outfits"><svg viewBox="0 0 24 24"><path d="M8 4 12 2l4 2 4 3-3 4-2-1v12H9V10l-2 1-3-4 4-3Z"/></svg><span>Outfit</span></button>
-    <button class="nav-item" data-view="wishlist"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span>Wishlist</span></button>
+    <button class="nav-item" data-view="wishlist"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span>Wishlist</span></button><button class="nav-item" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg><span>Impost.</span></button>
   </nav>
   <script src="app.js"></script>
 </body></html>
