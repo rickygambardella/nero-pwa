@@ -45,7 +45,7 @@ function renderAll(){renderHabits();renderStats();renderAgenda();renderOutfits()
 $('[data-outfit-tab]').forEach(b=>b.onclick=()=>{$('[data-outfit-tab]').forEach(x=>x.classList.toggle('selected',x===b));$('#wardrobePane').classList.toggle('hidden',b.dataset.outfitTab!=='wardrobe');$('#savedOutfitsPane').classList.toggle('hidden',b.dataset.outfitTab!=='saved')});
 function applyTheme(){let light=localStorage.getItem('rickyone-theme')==='light';document.body.classList.toggle('light-mode',light);$('#lightModeToggle').checked=light;document.querySelector('meta[name="theme-color"]').content=light?'#f5f0e5':'#000000'}
 $('#lightModeToggle').onchange=e=>{localStorage.setItem('rickyone-theme',e.target.checked?'light':'dark');applyTheme()};
-$$$('[data-clear]')const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$$('[data-clear]')const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const today=new Date();const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};const noon=k=>new Date(k+'T12:00:00');const id=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random());const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const defaults={habits:[],checks:{},events:[],clothes:[],outfits:[],wishes:[]};function load(){try{return {...defaults,...JSON.parse(localStorage.getItem('nero-data')||'{}')}}catch{return {...defaults}}}let data=load(),range='week',weekOffset=0,selectedDate=iso(today),currentOutfit=[],editingEvent=null;
 function save(){localStorage.setItem('nero-data',JSON.stringify(data))}
