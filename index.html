@@ -21,12 +21,12 @@
       <div id="routineStatsPane" class="hidden">
         <div class="segmented" id="statsRange"><button class="selected" data-range="week">7 GIORNI</button><button data-range="month">30 GIORNI</button><button data-range="year">12 MESI</button></div>
         <div class="stats-overview"><div><span class="muted">COMPLETAMENTO</span><strong id="statsPercent">0%</strong></div><div><span class="muted">TOTALE</span><strong id="statsDone">0</strong></div><div><span class="muted">MEDIA / GIORNO</span><strong id="statsAverage">0</strong></div></div>
-        <div id="statsBars" class="bars"></div><h3 class="pixel-heading small-heading">Per abitudine</h3><div id="habitBreakdown" class="breakdown"></div><div class="goals-section"><h3 class="pixel-heading small-heading">Obiettivi</h3><form id="goalForm" class="editor goal-form hidden"><div class="editor-title"><h3>Nuovo obiettivo</h3><button type="button" class="text-action" id="closeGoalForm">Chiudi</button></div><label>Obiettivo<select id="goalType"><option value="streak">Raggiungi una serie di giorni</option><option value="count">Completa un’abitudine un certo numero di volte</option></select></label><label>Abitudine<select id="goalHabit" required></select></label><div class="form-row"><label id="goalTargetLabel">Giorni consecutivi<input id="goalTarget" type="number" min="1" max="365" value="7" required></label><label id="goalDueLabel" class="hidden">Entro il<input id="goalDue" type="date"></label></div><button class="blue-button" type="submit">Crea obiettivo</button></form><div id="goalsList" class="goals-list"></div></div>
+        <div id="statsBars" class="bars"></div><h3 class="pixel-heading small-heading">Per abitudine</h3><div id="habitBreakdown" class="breakdown"></div><div class="goals-section"><div class="goals-heading"><h3 class="pixel-heading small-heading">Obiettivi</h3><button type="button" class="outline-button" id="openGoalForm">+ Crea obiettivo</button></div><form id="goalForm" class="editor goal-form hidden"><div class="editor-title"><h3>Nuovo obiettivo</h3><button type="button" class="text-action" id="closeGoalForm">Chiudi</button></div><label>Obiettivo<select id="goalType"><option value="streak">Raggiungi una serie di giorni</option><option value="count">Completa un’abitudine un certo numero di volte</option></select></label><label>Abitudine<select id="goalHabit" required></select></label><div class="form-row"><label id="goalTargetLabel">Giorni consecutivi<input id="goalTarget" type="number" min="1" max="365" value="7" required></label><label id="goalDueLabel" class="hidden">Entro il<input id="goalDue" type="date"></label></div><button class="blue-button" type="submit">Crea obiettivo</button></form><div id="goalsList" class="goals-list"></div></div>
       </div>
     </section>
 
     <section class="view" id="agenda">
-      <div class="page-head"><div><div class="eyebrow">ORGANIZZA LA SETTIMANA</div><h1>Agenda</h1></div><button class="icon-action" id="addEventToggle" aria-label="Aggiungi evento">+</button></div>
+      <div class="page-head"><div><div class="eyebrow">ORGANIZZA LA SETTIMANA</div><h1>Agenda</h1></div></div>
       <div class="date-jump"><label for="agendaDateJump">Vai a una data</label><input id="agendaDateJump" type="date"></div><div class="week-nav"><button id="prevWeek" aria-label="Settimana precedente">‹</button><div id="weekTitle"></div><button id="nextWeek" aria-label="Settimana successiva">›</button></div>
       <div class="week-grid" id="weekGrid"></div>
       <form id="eventForm" class="editor hidden">
@@ -41,7 +41,7 @@
     </section>
 
     <section class="view" id="outfits">
-      <div class="page-head"><div><div class="eyebrow">ARMADIO DIGITALE</div><h1>Outfit</h1></div><button class="icon-action" id="addClothesToggle" aria-label="Aggiungi capo">+</button></div>
+      <div class="page-head"><div><div class="eyebrow">ARMADIO DIGITALE</div><h1>Outfit</h1></div></div>
       <form id="clothesForm" class="editor hidden">
         <div class="editor-title"><h3>Nuovo capo</h3><button type="button" class="text-action" id="closeClothesForm">Chiudi</button></div>
         <input id="clothesName" placeholder="Es. felpa" maxlength="60" required>
@@ -55,7 +55,7 @@
     </section>
 
     <section class="view" id="wishlist">
-      <div class="page-head"><div><div class="eyebrow">DA TENERE D'OCCHIO</div><h1>Wishlist</h1></div><button class="icon-action" id="addWishToggle" aria-label="Aggiungi prodotto">+</button></div>
+      <div class="page-head"><div><div class="eyebrow">DA TENERE D'OCCHIO</div><h1>Wishlist</h1></div></div>
       <form id="wishForm" class="editor hidden"><div class="editor-title"><h3>Nuovo desiderio</h3><button type="button" class="text-action" id="closeWishForm">Chiudi</button></div><input id="wishName" placeholder="Nome prodotto" maxlength="80" required><input id="wishUrl" type="url" placeholder="https://link-del-prodotto…" required><input id="wishNote" placeholder="Nota / prezzo indicativo" maxlength="100"><label class="photo-field">Foto del prodotto<input id="wishPhoto" type="file" accept="image/*"></label><input id="wishTag" list="wishTagSuggestions" placeholder="Tag (facoltativo)" maxlength="24"><button class="blue-button" type="submit">Aggiungi alla wishlist</button></form>
       <div class="filter-row"><span class="eyebrow">FILTRI · TAG</span><input id="wishSearch" class="search-input" type="search" placeholder="Cerca nella wishlist…"><select id="wishTagFilter" multiple aria-label="Filtra wishlist per tag"></select></div><div id="wishList" class="wish-list shopping-grid"></div>
     </section>
